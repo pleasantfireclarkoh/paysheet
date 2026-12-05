@@ -1,17 +1,17 @@
 const PERSONNEL_ROWS = [
   ["Chief Mike Willis", "2675 Leyenne Rowland", "4475 Amanda Mitch-Tolle"],
-  ["Deputy Chief Scott Williams", "3275 Ashley Dalton", "4575 Kaleb Brodbeck"],
-  ["EMS Chief Kristin Shultz", "3375 Christian Knasel", "4675 Kasin Shultz"],
-  ["Capt Jack Hood", "3475 Brittney Hughes", "4775 Kristina Hood"],
-  ["FIRE Lt 2 Kris Shultz", "3575 Isaac Garrison", "4875 Ava Marosi"],
-  ["FIRE Lt 3 Triston Rowland", "3675 Kadin Shultz", ""],
-  ["", "3775 Lauren Kelley", ""],
-  ["", "3975 Tyler Franklin", ""],
+  ["Deputy Chief Scott Williams", "3375 Christian Knasel", "4775 Kristina Hood"],
+  ["EMS Chief Kristin Shultz", "3475 Brittney Hughes", "4875 Ava Marosi"],
+  ["Capt Jack Hood", "3575 Isaac Garrison", ""],
+  ["FIRE Lt 1 Kris Shultz", "3675 Kadin Shultz", ""],
+  ["FIRE Lt 2 Triston Rowland", "3775 Lauren Kelley", ""],
+  ["FIRE Lt 3 Kaleb Brodbeck", "3975 Tyler Franklin", ""],
+  ["EMS Lt 4 Kasin Shultz", "", ""],
   ["", "", ""],
   ["", "", ""],
   ["1675 Dillon Gilvin", "", ""],
-  ["2175 Bo Tolle", "", ""],
-  ["2775 Frank Ballard", "", ""]
+  ["2775 Frank Ballard", "", ""],
+  ["", "", ""]
 ];
 
 const INCIDENT_NUMBER_PREFIX = "26PL00";
@@ -26,7 +26,11 @@ function safeId(value) {
 
 function buildPersonnelControls() {
   const grid = document.querySelector("#personnel-grid");
-  const names = PERSONNEL_ROWS.flat().filter(Boolean);
+  // Officers have no number prefix and retain their printed rank order.
+  const memberNumber = (name) => Number.parseInt(name, 10) || 0;
+  const names = PERSONNEL_ROWS.flat().filter(Boolean)
+    .sort((a, b) => memberNumber(a) - memberNumber(b));
+  grid.style.setProperty("--personnel-rows", Math.ceil(names.length / 2));
   grid.innerHTML = names.map((name) => {
     const id = safeId(name);
     return `<label class="person-card">
